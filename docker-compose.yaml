@@ -1,0 +1,15 @@
+services:
+  redis:
+    image: redis:7
+    container_name: mlc-1057-redis
+    ports:
+      - "6379:6379"
+  mlc-1057:
+    build: 
+      context: .
+      dockerfile: Containerfile
+    container_name:  mlc-1057
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
